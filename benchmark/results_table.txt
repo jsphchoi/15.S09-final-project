@@ -1,0 +1,39 @@
+multiperiod  |  reruns: pmd 3, cpu 3, gpu 3
+=================================================================================================================================================================================================================================================================================================================
+SOLVE
+=================================================================================================================================================================================================================================================================================================================
+                                                    |   PMD (Ipopt)                                                           |   ExaModels CPU (MadNLP)                                                |   ExaModels GPU (MadNLP)                                                |
+Case                  nbus   nt      nvar      ncon |    STAT  ITER  BUILD(s)  FIRST(s)  RERUN(s)   OK           OBJ     VIOL |    STAT  ITER  BUILD(s)  FIRST(s)  RERUN(s)   OK           OBJ     VIOL |    STAT  ITER  BUILD(s)  FIRST(s)  RERUN(s)   OK           OBJ     VIOL |  DIFF cpu  DIFF gpu     SC*SD
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+network_23_feeder_3      4   96      7872      8448 |       0    26      15.2       4.5    0.7721  3/3  6.321339e+02  5.2e-11 |       0    26      12.0       9.0    0.2999  3/3  6.321339e+02  5.2e-11 |       0    33      43.2      30.2    0.3263  3/3  6.321339e+02  3.2e-10 |   1.5e-12  -9.6e-08   9.5e-14
+network_20_feeder_2     78   96    139200    200832 |       0    25      28.0      37.3   27.1458  3/3  2.045304e+03  4.5e-13 |       0    25      12.2      22.1   13.5369  3/3  2.045304e+03  3.0e-13 |       0    32      43.8      32.4    1.1066  3/3  2.045304e+03  1.1e-10 |  -2.2e-12  -2.1e-09   3.1e-12
+network_8_feeder_2    1355   96   2385600   3501600 |       0    31     278.3    1304.0  904.9555  3/3  5.562053e+03  1.6e-10 |       0    31      15.6     432.8  426.8073  3/3  5.562053e+03  1.6e-10 |       0    34      50.2      48.8   18.2234  3/3  5.562067e+03  1.6e-09 |   8.8e-12   2.5e-06   1.2e-11
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SOLVED pmd: 3/3 cases
+SOLVED cpu: 3/3 cases
+SOLVED gpu: 3/3 cases
+
+MACHINES
+  network_23_feeder_3 pmd: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_23_feeder_3 cpu: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_23_feeder_3 gpu: node5000, INTEL(R) XEON(R) PLATINUM 8580, NVIDIA H200
+  network_20_feeder_2 pmd: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_20_feeder_2 cpu: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_20_feeder_2 gpu: node5000, INTEL(R) XEON(R) PLATINUM 8580, NVIDIA H200
+  network_8_feeder_2 pmd: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_8_feeder_2 cpu: node5000, INTEL(R) XEON(R) PLATINUM 8580
+  network_8_feeder_2 gpu: node5000, INTEL(R) XEON(R) PLATINUM 8580, NVIDIA H200
+
+TABLE KEY
+  nvar, ncon := size of the ExaModels model, from cpu, else from gpu
+  STAT       := status of the first solve, ITER its iterations
+                0 solved
+  BUILD(s)   := build of the model: JuMP model of PMD for pmd, ExaModel for cpu and gpu
+  FIRST(s)   := first solve, including compilation
+  RERUN(s)   := shifted geometric mean (δ = 0.01 s) of the successful reruns of the solve from the same start point
+  OK         := successful reruns / reruns
+  OBJ        := objective of the first solve
+  VIOL       := largest constraint or bound violation of the first solve, against the unrelaxed bounds
+  DIFF       := (OBJ - OBJ of pmd) / |OBJ of pmd|
+  SC*SD      := largest max_sc_sd of the backends, max_sc_sd the largest sc * sd of the periods in the first solve
+  SOLVED     := cases with STAT 0 / cases
